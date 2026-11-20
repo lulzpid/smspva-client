@@ -87,6 +87,8 @@ for long runs. Six responses of `"6"` in a row bench the account for ten minutes
 - Responses are validated with zod. A shape change on the vendor side surfaces as `api_error`
   rather than `undefined` in your code.
 - `getBalance` takes a `service` argument because the docs do; `opt4` is their own example.
+- Service codes come from the vendor's current table. Venmo, which the 1.x client hard-coded, is no
+  longer offered; `SERVICE_CODES.zoho` and `google_youtube_gmail` are the closest live entries.
 
 ## Development
 
