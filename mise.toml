@@ -1,0 +1,26 @@
+# Tasks mirror the checks a release runs. `mise run ci` does all of them.
+[tools]
+node = "24"
+aube = "latest"
+
+[tasks.typecheck]
+run = "aubr typecheck"
+
+[tasks.lint]
+run = "aubr lint"
+
+[tasks.test]
+run = "aubr test"
+
+[tasks.build]
+run = "aubr build"
+
+[tasks.ci]
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+mise run typecheck
+mise run lint
+mise run test
+mise run build
+"""

@@ -1,0 +1,101 @@
+{
+  "name": "smspva-client",
+  "version": "2.0.0",
+  "description": "Typed client for the SMSPVA SMS-activation API: order numbers, poll for codes, ban and release.",
+  "keywords": [
+    "smspva",
+    "sms",
+    "otp",
+    "verification",
+    "activation",
+    "numbers",
+    "2fa",
+    "client",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Nico Kokonas <nico@nicomee.com>",
+  "homepage": "https://git.sr.ht/~nicoandmee/smspva-client",
+  "repository": {
+    "type": "git",
+    "url": "git+https://git.sr.ht/~nicoandmee/smspva-client"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "del-cli dist",
+    "format": "prettier --write . && xo --fix",
+    "format:check": "prettier --check . && xo",
+    "knip": "knip",
+    "lint": "xo",
+    "services:update": "tsx scripts/update-codes.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "aubr typecheck && aubr test && aubr build"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@vitest/coverage-v8": "^5.1.1",
+    "del-cli": "^7.0.0",
+    "knip": "^5.75.2",
+    "prettier": "^3.9.5",
+    "tsdown": "^0.22.9",
+    "tsx": "^4.23.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10",
+    "xo": "^4.0.0"
+  },
+  "xo": {
+    "ignores": [
+      "dist/**",
+      "node_modules/**",
+      "src/services.ts",
+      "src/countries.ts"
+    ],
+    "prettier": "compat",
+    "rules": {
+      "@typescript-eslint/object-curly-spacing": "off",
+      "@typescript-eslint/naming-convention": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-call": "off",
+      "@typescript-eslint/no-unsafe-return": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/restrict-template-expressions": "off",
+      "@typescript-eslint/no-base-to-string": "off",
+      "unicorn/prevent-abbreviations": "off",
+      "unicorn/filename-case": "off",
+      "unicorn/prefer-node-protocol": "off",
+      "n/prefer-global/process": "off",
+      "no-warning-comments": "off",
+      "no-await-in-loop": "off",
+      "@typescript-eslint/strict-boolean-expressions": "off",
+      "unicorn/consistent-class-member-order": "off",
+      "import-x/no-anonymous-default-export": "off",
+      "unicorn/name-replacements": "off",
+      "@typescript-eslint/no-unnecessary-type-assertion": "off",
+      "regexp/no-super-linear-move": "off",
+      "unicorn/prefer-iterator-to-array": "off",
+      "unicorn/no-process-exit": "off"
+    },
+    "semicolon": false,
+    "space": 2
+  }
+}
