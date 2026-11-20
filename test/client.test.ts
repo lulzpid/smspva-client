@@ -221,9 +221,10 @@ describe('waitForSms', () => {
     const client = makeClient(fetch)
 
     const promise = client.waitForSms({id: '1', service, intervalMs: 20_000, timeoutMs: 40_000})
+    const assertion = expect(promise).rejects.toBeInstanceOf(SmsNotFoundError)
     await vi.advanceTimersByTimeAsync(60_000)
 
-    await expect(promise).rejects.toBeInstanceOf(SmsNotFoundError)
+    await assertion
   })
 })
 
@@ -240,9 +241,10 @@ describe('helpers', () => {
 
   it('waitForNumber gives up after its retries', async () => {
     const fetch = stubFetch(json({response: '2'}), json({response: '2'}))
-    await expect(makeClient(fetch).waitForNumber({service, retries: 1, intervalMs: 1})).rejects.toBeInstanceOf(
-      NumberUnavailableError,
-    )
+    const promise = makeClient(fetch).waitForNumber({service, retries: 1, intervalMs: 1})
+    const assertion = expect(promise).rejects.toBeInstanceOf(NumberUnavailableError)
+
+    await assertion
   })
 
   it('honours an already aborted signal', async () => {
