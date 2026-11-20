@@ -13,10 +13,14 @@ try {
   const balance = await client.getBalance()
   console.log(`balance: ${balance.toFixed(2)}`)
 
-  if (!orderName) {process.exit(0)}
+  if (!orderName) {
+    process.exit(0)
+  }
 
   const service = SERVICE_CODES[orderName as keyof typeof SERVICE_CODES]
-  if (!service) {throw new Error(`Unknown service "${orderName}".`)}
+  if (!service) {
+    throw new Error(`Unknown service "${orderName}".`)
+  }
 
   const order = await client.getNumber({service})
   console.log(`ordered ${order.number} (id ${order.id})`)

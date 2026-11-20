@@ -38,22 +38,23 @@
   "scripts": {
     "build": "tsdown",
     "clean": "del-cli dist",
+    "coverage": "vitest run --coverage",
     "format": "prettier --write . && xo --fix",
     "format:check": "prettier --check . && xo",
     "knip": "knip",
     "lint": "xo",
+    "prepublishOnly": "aubr typecheck && aubr test && aubr build",
     "services:update": "tsx scripts/update-codes.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "aubr typecheck && aubr test && aubr build"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "zod": "^4.4.3"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^4.1.10",
     "del-cli": "^7.0.0",
     "knip": "^5.75.2",
     "prettier": "^3.9.5",

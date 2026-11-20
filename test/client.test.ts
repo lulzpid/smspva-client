@@ -8,6 +8,7 @@ import {
   ModemBusyError,
   NumberUnavailableError,
   RateLimitedError,
+  SmsAlreadyReceivedError,
   SERVICE_CODES,
   SmspvaClient,
   SmsNotFoundError,
@@ -265,5 +266,69 @@ describe('helpers', () => {
 
   it('exposes the country table', () => {
     expect(SmspvaClient.countries.US).toBe('United States')
+  })
+})
+
+describe('remaining methods', () => {
+  it('clears SMS', async () => {
+    const fetch = stubFetch(json({responce: '1', clearsms: 'ok'}))
+    await expect(makeClient(fetch).clearSms({id: '1', service})).resolves.toBe(true)
+  })
+
+  it('reports a failed clear', async () => {
+    const fetch = stubFetch(json({responce: '2', clearsms: 'non_ok'}))
+    await expect(makeClient(fetch).clearSms({id: '1', service})).resolves.toBe(false)
+  })
+
+  it('checks a number', async () => {
+    const fetch = stubFetch(json({responce: 'ok', number: '9685156912', id: 25_623}))
+    await expect(makeClient(fetch).checkNumber({number: '9685156912', service})).resolves.toEqual({id: '25623'})
+  })
+
+  it('reads the SIM balance', async () => {
+    const fetch = stubFetch(json({responce: 1, amount: 0}))
+    await expect(makeClient(fetch).getSimBalance({id: '1', service})).resolves.toBe(0)
+  })
+
+  it('rejects an unreadable SIM balance', async () => {
+    const fetch = stubFetch(json({response: 2, amount: 'error_amount'}))
+    await expect(makeClient(fetch).getSimBalance({id: '1', service})).rejects.toBeInstanceOf(ApiError)
+  })
+
+  it('confirms a redirect', async () => {
+    const fetch = stubFetch(json({responce: 1, forwarding: 'ok'}))
+    await expect(makeClient(fetch).redirect({id: '1', service, number: '9869788422'})).resolves.toBe(true)
+  })
+
+  it('passes the operator through', async () => {
+    const fetch = stubFetch(json({response: '1', id: '1', number: '555'}))
+    await makeClient(fetch).getNumber({service, operator: 'MTS_RU'})
+
+    expect(requestedUrl(fetch).searchParams.get('operator')).toBe('MTS_RU')
+  })
+
+  it('flags an already-consumed code', async () => {
+    const fetch = stubFetch(json({response: '4'}))
+    await expect(makeClient(fetch).getSms({id: '1', service})).rejects.toBeInstanceOf(SmsAlreadyReceivedError)
+  })
+
+  it('wraps an empty body', async () => {
+    const fetch = stubFetch('')
+    await expect(makeClient(fetch).getBalance()).rejects.toBeInstanceOf(TransportError)
+  })
+
+  it('rejects a non-2xx status', async () => {
+    const fetch = stubFetch(new Response('nope', {status: 502}))
+    await expect(makeClient(fetch, {retries: 0}).getBalance()).rejects.toBeInstanceOf(TransportError)
+  })
+
+  it('releases a number with deny', async () => {
+    const fetch = stubFetch(json({responce: '1', id: 25_623}))
+    await expect(makeClient(fetch).deny({id: '1', service})).resolves.toBeUndefined()
+  })
+
+  it('survives a body without a status field', async () => {
+    const fetch = stubFetch(json({balance: '4'}))
+    await expect(makeClient(fetch).getBalance()).resolves.toBe(4)
   })
 })
