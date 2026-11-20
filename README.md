@@ -10,16 +10,16 @@ named error classes.
 ## Install
 
 ```sh
-aube add smspva-client
-# or: npm install smspva-client
+aube add @nicoandmee/smspva-client
 ```
 
-Node 22+. ESM only.
+The package sits on a private registry, so installing needs a token in `~/.npmrc-auth`; see the
+comment in `.npmrc`. Node 22+. ESM only.
 
 ## Usage
 
 ```ts
-import {SERVICE_CODES, SmspvaClient, SmsNotFoundError} from 'smspva-client'
+import {SERVICE_CODES, SmspvaClient, SmsNotFoundError} from '@nicoandmee/smspva-client'
 
 const client = new SmspvaClient({key: process.env.SMSPVA_KEY})
 
@@ -100,7 +100,11 @@ aubr build
 ```
 
 `aubr test` is fully offline: fetch is injected and stubbed. `SMSPVA_KEY=... aubx tsx scripts/smoke.ts`
-hits the live API for a balance read; add `--order google_youtube_gmail` to place and release a real number.
+hits the live API for a balance read; add `--order google_youtube_gmail` to place and release a real
+number.
+
+Releases go to the private Verdaccio registry: bump the version, then `aubr build && aube publish`
+with a token in `~/.npmrc-auth`.
 
 The package is a TypeScript rewrite of a 2020 JavaScript client, updated for the current endpoint
 and rebuilt around typed responses.

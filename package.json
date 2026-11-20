@@ -1,6 +1,6 @@
 {
-  "name": "smspva-client",
-  "version": "2.0.0",
+  "name": "@nicoandmee/smspva-client",
+  "version": "1.0.0",
   "description": "Typed client for the SMSPVA SMS-activation API: order numbers, poll for codes, ban and release.",
   "keywords": [
     "smspva",
@@ -98,5 +98,9 @@
     },
     "semicolon": false,
     "space": 2
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://railway-verdaccio-production.up.railway.app"
   }
 }

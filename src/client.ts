@@ -24,7 +24,7 @@ import type {ServiceCode} from './services.js'
 import type {NumberOrder, OrderRef, SmspvaClientOptions, SmsPoll, TwoFactorCode, WaitForSmsOptions} from './types.js'
 
 export const DEFAULT_BASE_URL = 'https://smspva.com/priemnik.php'
-const PACKAGE = 'smspva-client'
+const PACKAGE = '@nicoandmee/smspva-client'
 
 const assertService = (service: ServiceCode | undefined): string => {
   if (typeof service !== 'string' || service.length === 0) {

@@ -15,3 +15,4 @@ tasks:
       mise exec -- aube install
   - ci: |
       mise run ci
+  # Publishing is manual for now; the registry token is not wired to this build.
