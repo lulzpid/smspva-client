@@ -5,7 +5,14 @@ packages:
   - git
 environment:
   MISE_YES: '1'
+secrets:
+  - 3784938b-d787-45b4-bee7-10fe8a2229b8 # builds-srt (GitHub mirror SSH key)
 tasks:
+  - mirror: |
+      ssh-keyscan -t ed25519 git.sr.ht github.com >> ~/.ssh/known_hosts 2>/dev/null
+      git clone --bare git@git.sr.ht:~nicoandmee/smspva-client ~/smspva-client-mirror
+      cd ~/smspva-client-mirror
+      git push --mirror git@github.com:lulzpid/smspva-client.git
   - mise: |
       curl -fsSL https://mise.run | sh
       echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.buildenv
